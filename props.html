@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="EdgeBook Props" />
+  <meta name="theme-color" content="#0d1311" />
+  <title>EdgeBook — Player Props</title>
+  <link rel="manifest" href="./manifest.json" />
+  <style>
+    :root {
+      --bg: #0b100e;
+      --card: #121a17;
+      --panel: #17211d;
+      --secondary: #1e2b26;
+      --border: #25362f;
+      --foreground: #eef4f1;
+      --muted-foreground: #8fa39b;
+      --success: #18a971;
+      --warning: #d89626;
+      --error: #d45b57;
+      --radius: 0.75rem;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--foreground);
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+      padding-bottom: 2.5rem;
+    }
+    .container { max-width: 1080px; margin: 0 auto; padding: 0 1rem; }
+    header {
+      position: sticky; top: 0; z-index: 20;
+      background: rgba(11, 16, 14, 0.9);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 0.875rem 0;
+    }
+    .header-row { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; flex-wrap: wrap; }
+    .brand { display: flex; align-items: center; gap: 0.625rem; text-decoration: none; color: inherit; }
+    .brand-icon {
+      width: 2rem; height: 2rem; border-radius: 0.5rem;
+      background: rgba(24, 169, 113, 0.16); border: 1px solid rgba(24, 169, 113, 0.35);
+      color: var(--success); font-weight: 800; font-size: 0.875rem;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .brand h1 { font-size: 1.05rem; font-weight: 700; letter-spacing: -0.01em; }
+    .brand span { font-size: 0.75rem; color: var(--muted-foreground); display: block; }
+    .toolbar { display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
+    .btn {
+      background: var(--card); border: 1px solid var(--border); color: var(--foreground);
+      font-size: 0.75rem; font-weight: 600; padding: 0.42rem 0.75rem; border-radius: 0.45rem; cursor: pointer;
+      text-decoration: none; display: inline-flex; align-items: center; gap: 0.3rem;
+    }
+    .btn:hover { background: var(--panel); }
+    .btn-primary { background: var(--success); border-color: var(--success); color: #062115; }
+    .btn-sm { padding: 0.3rem 0.6rem; font-size: 0.72rem; }
+    .status-strip {
+      display: flex; align-items: center; justify-content: space-between; gap: 0.75rem;
+      margin: 1rem 0; flex-wrap: wrap; font-size: 0.8rem; color: var(--muted-foreground);
+    }
+    .live-badge { display: inline-flex; align-items: center; gap: 0.4rem; font-weight: 600; color: var(--foreground); }
+    .dot { width: 0.5rem; height: 0.5rem; border-radius: 999px; background: var(--success); }
+    .week-section { margin-bottom: 1.75rem; }
+    .week-header {
+      display: flex; align-items: baseline; justify-content: space-between; gap: 0.5rem;
+      padding-bottom: 0.45rem; margin-bottom: 0.75rem; border-bottom: 1px solid var(--border);
+    }
+    .week-title { font-size: 0.95rem; font-weight: 700; color: var(--foreground); }
+    .week-count { font-size: 0.75rem; color: var(--muted-foreground); }
+    .games-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 0.875rem; }
+    .card {
+      background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 1rem; display: flex; flex-direction: column; gap: 0.75rem;
+    }
+    .card-head {
+      display: flex; justify-content: space-between; align-items: flex-start; gap: 0.75rem;
+      padding-bottom: 0.65rem; border-bottom: 1px solid var(--border);
+    }
+    .matchup { font-size: 0.95rem; font-weight: 700; }
+    .meta { font-size: 0.75rem; color: var(--muted-foreground); margin-top: 0.15rem; }
+    .prop-list { display: flex; flex-direction: column; gap: 0.5rem; }
+    .prop-item {
+      display: flex; align-items: center; justify-content: space-between; gap: 0.6rem;
+      background: var(--panel); border: 1px solid var(--border); border-radius: 0.55rem;
+      padding: 0.6rem 0.75rem;
+    }
+    .prop-item.strong { border-color: rgba(24, 169, 113, 0.4); background: rgba(24, 169, 113, 0.07); }
+    .prop-player { font-size: 0.84rem; font-weight: 700; color: var(--foreground); }
+    .prop-bet { font-size: 0.78rem; color: var(--muted-foreground); margin-top: 0.1rem; }
+    .prop-right { text-align: right; flex-shrink: 0; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-variant-numeric: tabular-nums; }
+    .badge-ev {
+      display: inline-block; font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.72rem; font-weight: 700; padding: 0.18rem 0.45rem; border-radius: 0.35rem; white-space: nowrap;
+    }
+    .win-sub { font-size: 0.68rem; color: var(--muted-foreground); margin-top: 0.18rem; }
+    .empty-props {
+      font-size: 0.78rem; color: var(--muted-foreground); padding: 0.65rem 0;
+      text-align: center; background: var(--panel); border-radius: 0.5rem;
+    }
+    .card-foot { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; font-size: 0.72rem; color: var(--muted-foreground); }
+    .toast-box { position: fixed; bottom: 1rem; right: 1rem; z-index: 60; display: flex; flex-direction: column; gap: 0.4rem; }
+    .toast {
+      background: var(--panel); border: 1px solid var(--success); color: var(--foreground);
+      padding: 0.55rem 0.85rem; border-radius: 0.5rem; font-size: 0.8rem; font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container header-row">
+      <a class="brand" href="./index.html">
+        <div class="brand-icon">EB</div>
+        <div>
+          <h1>EdgeBook</h1>
+          <span>Top 3 Player Props Per Game</span>
+        </div>
+      </a>
+      <div class="toolbar">
+        <a class="btn" href="./index.html">← Game Edges</a>
+        <button class="btn" id="btn-clear-props">Clear Cached Props</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="status-strip">
+      <div class="live-badge">
+        <span class="dot" id="props-dot"></span>
+        <span id="props-status">On-demand DraftKings Player Props</span>
+      </div>
+      <div id="props-summary">Uses your saved API key from Game Edges</div>
+    </div>
+    <div id="weeks-container"></div>
+  </main>
+
+  <div class="toast-box" id="toast-box"></div>
+
+  <script>
+    (() => {
+      "use strict";
+
+      const GAMES_STORAGE_KEY = "edgebook_simple_v8";
+      const PROPS_CACHE_KEY = "edgebook_props_cache_v1";
+      const PROP_MARKETS = [
+        "player_pass_yds",
+        "player_rush_yds",
+        "player_reception_yds",
+        "player_receptions",
+        "player_pass_tds"
+      ];
+      const MARKET_LABELS = {
+        player_pass_yds: "Pass Yds",
+        player_rush_yds: "Rush Yds",
+        player_reception_yds: "Rec Yds",
+        player_receptions: "Receptions",
+        player_pass_tds: "Pass TDs"
+      };
+
+      const FALLBACK_PROPS = {
+        nfl_hou_phi_w16: [
+          { player: "Nico Collins", market: "player_reception_yds", side: "Over", line: 72.5, odds: -115, edge: 6.2, winProb: 0.59, note: "PHI allows +0.078 Def EPA/play" },
+          { player: "Saquon Barkley", market: "player_rush_yds", side: "Under", line: 79.5, odds: -110, edge: 4.1, winProb: 0.56, note: "Tough HOU front & trailing script risk" },
+          { player: "C.J. Stroud", market: "player_pass_yds", side: "Over", line: 245.5, odds: -110, edge: 3.4, winProb: 0.55, note: "Favorable secondary matchup" }
+        ],
+        nfl_gb_chi_w16: [
+          { player: "Josh Jacobs", market: "player_rush_yds", side: "Over", line: 68.5, odds: -112, edge: 5.0, winProb: 0.57, note: "Cold weather run-heavy spot" },
+          { player: "DJ Moore", market: "player_receptions", side: "Over", line: 5.5, odds: -108, edge: 3.8, winProb: 0.55, note: "High target share vs zone coverage" },
+          { player: "Jordan Love", market: "player_pass_tds", side: "Over", line: 1.5, odds: -118, edge: 2.9, winProb: 0.56, note: "CHI red-zone TD rate favorable" }
+        ],
+        nfl_buf_den_w16: [
+          { player: "Josh Allen", market: "player_pass_yds", side: "Over", line: 238.5, odds: -110, edge: 4.6, winProb: 0.56, note: "BUF +0.127 Off EPA/play" },
+          { player: "James Cook", market: "player_rush_yds", side: "Over", line: 62.5, odds: -110, edge: 3.2, winProb: 0.55, note: "Balanced game script projection" },
+          { player: "Courtland Sutton", market: "player_reception_yds", side: "Over", line: 56.5, odds: -115, edge: 2.6, winProb: 0.54, note: "Primary boundary target" }
+        ],
+        nfl_sf_kc_w16: [
+          { player: "Christian McCaffrey", market: "player_rush_yds", side: "Over", line: 74.5, odds: -112, edge: 5.8, winProb: 0.58, note: "SF #1 Off EPA/play (+0.181)" },
+          { player: "Patrick Mahomes", market: "player_pass_yds", side: "Over", line: 256.5, odds: -110, edge: 4.2, winProb: 0.56, note: "High-total shootout environment" },
+          { player: "George Kittle", market: "player_receptions", side: "Over", line: 4.5, odds: -120, edge: 3.0, winProb: 0.57, note: "Consistent middle-field volume" }
+        ],
+        nfl_jax_dal_w16: [
+          { player: "CeeDee Lamb", market: "player_reception_yds", side: "Over", line: 81.5, odds: -110, edge: 5.4, winProb: 0.57, note: "DAL #2 Off EPA/play (+0.126)" },
+          { player: "Brian Thomas Jr.", market: "player_reception_yds", side: "Over", line: 66.5, odds: -110, edge: 6.1, winProb: 0.59, note: "DAL allows +0.136 Def EPA/play" },
+          { player: "Trevor Lawrence", market: "player_pass_tds", side: "Over", line: 1.5, odds: -125, edge: 4.0, winProb: 0.58, note: "Indoor dome + weak DAL defense" }
+        ],
+        nfl_bal_cin_w17: [
+          { player: "Ja'Marr Chase", market: "player_reception_yds", side: "Over", line: 88.5, odds: -115, edge: 6.5, winProb: 0.60, note: "CIN +0.111 Off EPA vs BAL secondary" },
+          { player: "Joe Burrow", market: "player_pass_yds", side: "Over", line: 272.5, odds: -110, edge: 4.8, winProb: 0.57, note: "Fast-paced divisional matchup" },
+          { player: "Derrick Henry", market: "player_rush_yds", side: "Over", line: 76.5, odds: -110, edge: 3.1, winProb: 0.54, note: "Heavy early-down usage" }
+        ]
+      };
+
+      const DEFAULT_GAMES = [
+        { id:"nfl_hou_phi_w16", commence_time:"2026-12-24T20:15:00-05:00", away_team:"Houston Texans", away_abbr:"HOU", home_team:"Philadelphia Eagles", home_abbr:"PHI" },
+        { id:"nfl_gb_chi_w16", commence_time:"2026-12-25T13:00:00-05:00", away_team:"Green Bay Packers", away_abbr:"GB", home_team:"Chicago Bears", home_abbr:"CHI" },
+        { id:"nfl_buf_den_w16", commence_time:"2026-12-25T16:30:00-05:00", away_team:"Buffalo Bills", away_abbr:"BUF", home_team:"Denver Broncos", home_abbr:"DEN" },
+        { id:"nfl_sf_kc_w16", commence_time:"2026-12-27T16:25:00-05:00", away_team:"San Francisco 49ers", away_abbr:"SF", home_team:"Kansas City Chiefs", home_abbr:"KC" },
+        { id:"nfl_jax_dal_w16", commence_time:"2026-12-27T20:20:00-05:00", away_team:"Jacksonville Jaguars", away_abbr:"JAX", home_team:"Dallas Cowboys", home_abbr:"DAL" },
+        { id:"nfl_bal_cin_w17", commence_time:"2026-12-31T20:15:00-05:00", away_team:"Baltimore Ravens", away_abbr:"BAL", home_team:"Cincinnati Bengals", home_abbr:"CIN" }
+      ];
+
+      function loadGamesState() {
+        try {
+          const raw = localStorage.getItem(GAMES_STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (parsed && Array.isArray(parsed.games) && parsed.games.length) return parsed;
+          }
+        } catch (e) {}
+        return { games: DEFAULT_GAMES, mode: "sample", apiKey: "" };
+      }
+
+      function loadPropsCache() {
+        try {
+          return JSON.parse(localStorage.getItem(PROPS_CACHE_KEY) || "{}");
+        } catch (e) {
+          return {};
+        }
+      }
+      function savePropsCache(cache) {
+        try { localStorage.setItem(PROPS_CACHE_KEY, JSON.stringify(cache)); } catch (e) {}
+      }
+
+      function amToDec(o) { return o > 0 ? 1 + o / 100 : 1 + 100 / Math.abs(o); }
+      function impliedProb(o) { return 1 / amToDec(o); }
+      function fmtOdds(n) { return n == null ? "—" : (n > 0 ? `+${n}` : `${n}`); }
+      function esc(v) { return String(v ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
+      function toast(msg) {
+        const el = document.createElement("div"); el.className = "toast"; el.textContent = msg;
+        document.getElementById("toast-box").appendChild(el); setTimeout(() => el.remove(), 2800);
+      }
+
+      function getNflWeek(iso) {
+        if (!iso) return { num: 99, label: "Scheduled Games" };
+        const d = new Date(iso);
+        if (isNaN(d)) return { num: 99, label: "Scheduled Games" };
+        const week1Start = Date.UTC(2026, 8, 8, 4, 0, 0);
+        const wk = Math.floor((d.getTime() - week1Start) / 86400000 / 7) + 1;
+        if (wk >= 1 && wk <= 18) return { num: wk, label: `Week ${wk}` };
+        if (wk > 18) return { num: wk, label: "Postseason" };
+        return { num: 99, label: "Scheduled Games" };
+      }
+
+      function fmtKickoff(iso) {
+        if (!iso) return "";
+        const d = new Date(iso);
+        if (isNaN(d)) return "";
+        return d.toLocaleString("en-US", {
+          weekday: "short", month: "short", day: "numeric",
+          hour: "numeric", minute: "2-digit"
+        });
+      }
+
+      // Compute devigged fair probability across a player/line pair and rank best >50% + favored picks
+      function extractTop3Props(eventJson) {
+        const dk = (eventJson.bookmakers || []).find(b => b.key === "draftkings");
+        if (!dk) return [];
+        const pairs = new Map();
+        for (const m of dk.markets || []) {
+          for (const o of m.outcomes || []) {
+            const player = o.description || o.name;
+            const side = o.name; // Over / Under
+            const line = o.point;
+            if (!player || (side !== "Over" && side !== "Under") || line == null) continue;
+            const k = `${m.key}|${player}|${line}`;
+            if (!pairs.has(k)) pairs.set(k, { player, market: m.key, line });
+            const entry = pairs.get(k);
+            if (side === "Over") entry.overOdds = o.price;
+            else entry.underOdds = o.price;
+          }
+        }
+        const candidates = [];
+        for (const entry of pairs.values()) {
+          if (entry.overOdds == null || entry.underOdds == null) continue;
+          const pO = impliedProb(entry.overOdds);
+          const pU = impliedProb(entry.underOdds);
+          const tot = pO + pU;
+          const fairO = pO / tot;
+          const fairU = pU / tot;
+          // Prefer the side with >50% win probability and best price vs implied edge
+          if (fairO > 0.50) {
+            const edge = (fairO * (amToDec(entry.overOdds) - 1) - (1 - fairO)) * 100;
+            candidates.push({
+              player: entry.player, market: entry.market, side: "Over",
+              line: entry.line, odds: entry.overOdds, winProb: fairO, edge,
+              note: `DraftKings live line · ${MARKET_LABELS[entry.market] || entry.market}`
+            });
+          } else if (fairU > 0.50) {
+            const edge = (fairU * (amToDec(entry.underOdds) - 1) - (1 - fairU)) * 100;
+            candidates.push({
+              player: entry.player, market: entry.market, side: "Under",
+              line: entry.line, odds: entry.underOdds, winProb: fairU, edge,
+              note: `DraftKings live line · ${MARKET_LABELS[entry.market] || entry.market}`
+            });
+          }
+        }
+        // Rank by highest win probability + edge (diversifying across markets when possible)
+        candidates.sort((a, b) => (b.winProb * 100 + b.edge * 2) - (a.winProb * 100 + a.edge * 2));
+        const picked = [];
+        const seenPlayers = new Set();
+        for (const c of candidates) {
+          if (seenPlayers.has(c.player)) continue;
+          picked.push(c);
+          seenPlayers.add(c.player);
+          if (picked.length === 3) break;
+        }
+        return picked;
+      }
+
+      const appState = loadGamesState();
+      let propsCache = loadPropsCache();
+
+      async function fetchEventProps(gameId, btn) {
+        const key = (appState.apiKey || "").trim();
+        if (!key) {
+          toast("Add your Odds API key on the Game Edges page first.");
+          return;
+        }
+        btn.disabled = true;
+        btn.textContent = "Loading...";
+        try {
+          const url = `https://api.the-odds-api.com/v4/sports/americanfootball_nfl/events/${encodeURIComponent(gameId)}/odds?apiKey=${encodeURIComponent(key)}&bookmakers=draftkings&markets=${PROP_MARKETS.join(",")}&oddsFormat=american`;
+          const res = await fetch(url);
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          const data = await res.json();
+          const top3 = extractTop3Props(data);
+          propsCache[gameId] = { updated: new Date().toLocaleTimeString([], { hour: "numeric", minute: "2-digit" }), items: top3 };
+          savePropsCache(propsCache);
+          render();
+          toast(top3.length ? `Loaded ${top3.length} props.` : "No DraftKings props open yet for this game.");
+        } catch (err) {
+          toast(`Prop sync failed: ${err.message}`);
+        } finally {
+          btn.disabled = false;
+        }
+      }
+
+      function render() {
+        const isLive = appState.mode === "live";
+        document.getElementById("props-dot").style.background = isLive ? "var(--success)" : "var(--warning)";
+        document.getElementById("props-status").textContent = isLive
+          ? "Live Game Slate · On-Demand DraftKings Props (5 credits/game)"
+          : "Sample Slate · Preview Player Props";
+
+        const games = [...appState.games].sort((a, b) => {
+          const ta = a.commence_time ? new Date(a.commence_time).getTime() : Infinity;
+          const tb = b.commence_time ? new Date(b.commence_time).getTime() : Infinity;
+          return ta - tb;
+        });
+
+        const groups = new Map();
+        for (const g of games) {
+          const wk = getNflWeek(g.commence_time);
+          if (!groups.has(wk.num)) groups.set(wk.num, { label: wk.label, items: [] });
+          groups.get(wk.num).items.push(g);
+        }
+
+        const container = document.getElementById("weeks-container");
+        container.innerHTML = [...groups.entries()].sort((a, b) => a[0] - b[0]).map(([, group]) => {
+          const cardsHtml = group.items.map(g => {
+            const ko = fmtKickoff(g.commence_time);
+            const cached = propsCache[g.id];
+            const items = cached ? cached.items : (FALLBACK_PROPS[g.id] || []);
+            const sourceNote = cached ? `Live DK · ${cached.updated}` : (FALLBACK_PROPS[g.id] ? "Sample projection" : "Not loaded yet");
+
+            const listHtml = items.length ? items.map(p => {
+              const label = `${p.side} ${p.line} ${MARKET_LABELS[p.market] || p.market} (${fmtOdds(p.odds)})`;
+              const pct = `${(p.winProb * 100).toFixed(0)}% win`;
+              const badgeColor = p.edge > 0
+                ? "background:rgba(24,169,113,0.18);color:var(--success);"
+                : "background:var(--secondary);color:var(--muted-foreground);";
+              return `
+                <div class="prop-item ${p.edge >= 3 ? "strong" : ""}">
+                  <div>
+                    <div class="prop-player">${esc(p.player)}</div>
+                    <div class="prop-bet">${esc(label)}</div>
+                    <div class="win-sub">${esc(p.note || "")}</div>
+                  </div>
+                  <div class="prop-right">
+                    <span class="badge-ev" style="${badgeColor}">${pct}</span>
+                  </div>
+                </div>
+              `;
+            }).join("") : `<div class="empty-props">Tap <strong>Load Live Props</strong> to pull DraftKings lines for this game.</div>`;
+
+            return `
+              <article class="card">
+                <div class="card-head">
+                  <div>
+                    <div class="matchup">${esc(g.away_team)} @ ${esc(g.home_team)}</div>
+                    <div class="meta">${esc(ko || "Scheduled")}</div>
+                  </div>
+                </div>
+                <div class="prop-list">${listHtml}</div>
+                <div class="card-foot">
+                  <span>${esc(sourceNote)}</span>
+                  <button class="btn btn-sm ${cached ? "" : "btn-primary"}" data-game-id="${esc(g.id)}">
+                    ${cached ? "Refresh Props" : "Load Live Props"}
+                  </button>
+                </div>
+              </article>
+            `;
+          }).join("");
+
+          return `
+            <section class="week-section">
+              <div class="week-header">
+                <div class="week-title">${esc(group.label)}</div>
+                <div class="week-count">${group.items.length} ${group.items.length === 1 ? "game" : "games"}</div>
+              </div>
+              <div class="games-grid">${cardsHtml}</div>
+            </section>
+          `;
+        }).join("");
+
+        container.querySelectorAll("button[data-game-id]").forEach(btn => {
+          btn.addEventListener("click", () => fetchEventProps(btn.dataset.gameId, btn));
+        });
+      }
+
+      document.getElementById("btn-clear-props").addEventListener("click", () => {
+        propsCache = {};
+        savePropsCache(propsCache);
+        render();
+        toast("Cleared cached props.");
+      });
+
+      render();
+    })();
+  </script>
+</body>
+</html>
