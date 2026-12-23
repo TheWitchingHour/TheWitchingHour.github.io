@@ -1,0 +1,167 @@
+{
+  "updated": "2026-12-23",
+  "league_avg_ppg": 22.8,
+  "league_avg_plays": 63.0,
+  "teams": {
+    "ARI": {
+      "off_epa": -0.062,
+      "def_epa": 0.096,
+      "pace": 63.1
+    },
+    "ATL": {
+      "off_epa": -0.069,
+      "def_epa": 0.038,
+      "pace": 60.0
+    },
+    "BAL": {
+      "off_epa": -0.011,
+      "def_epa": 0.02,
+      "pace": 59.1
+    },
+    "BUF": {
+      "off_epa": 0.126,
+      "def_epa": 0.02,
+      "pace": 62.6
+    },
+    "CAR": {
+      "off_epa": 0.101,
+      "def_epa": 0.041,
+      "pace": 64.6
+    },
+    "CHI": {
+      "off_epa": 0.053,
+      "def_epa": -0.021,
+      "pace": 66.5
+    },
+    "CIN": {
+      "off_epa": 0.097,
+      "def_epa": 0.035,
+      "pace": 60.6
+    },
+    "CLE": {
+      "off_epa": -0.022,
+      "def_epa": -0.01,
+      "pace": 61.0
+    },
+    "DAL": {
+      "off_epa": 0.115,
+      "def_epa": 0.124,
+      "pace": 64.4
+    },
+    "DEN": {
+      "off_epa": 0.008,
+      "def_epa": -0.015,
+      "pace": 60.1
+    },
+    "DET": {
+      "off_epa": 0.122,
+      "def_epa": 0.036,
+      "pace": 63.2
+    },
+    "GB": {
+      "off_epa": 0.044,
+      "def_epa": -0.015,
+      "pace": 60.1
+    },
+    "HOU": {
+      "off_epa": 0.016,
+      "def_epa": -0.008,
+      "pace": 63.3
+    },
+    "IND": {
+      "off_epa": -0.083,
+      "def_epa": 0.026,
+      "pace": 62.2
+    },
+    "JAX": {
+      "off_epa": 0.06,
+      "def_epa": -0.114,
+      "pace": 60.7
+    },
+    "KC": {
+      "off_epa": 0.1,
+      "def_epa": -0.073,
+      "pace": 61.2
+    },
+    "LAR": {
+      "off_epa": 0.063,
+      "def_epa": -0.047,
+      "pace": 64.8
+    },
+    "LAC": {
+      "off_epa": -0.118,
+      "def_epa": 0.052,
+      "pace": 60.5
+    },
+    "LV": {
+      "off_epa": -0.009,
+      "def_epa": 0.106,
+      "pace": 61.8
+    },
+    "MIA": {
+      "off_epa": -0.094,
+      "def_epa": 0.085,
+      "pace": 56.6
+    },
+    "MIN": {
+      "off_epa": -0.063,
+      "def_epa": -0.072,
+      "pace": 59.5
+    },
+    "NE": {
+      "off_epa": 0.015,
+      "def_epa": 0.007,
+      "pace": 60.2
+    },
+    "NO": {
+      "off_epa": -0.032,
+      "def_epa": 0.043,
+      "pace": 65.6
+    },
+    "NYG": {
+      "off_epa": 0.014,
+      "def_epa": 0.022,
+      "pace": 61.7
+    },
+    "NYJ": {
+      "off_epa": 0.003,
+      "def_epa": 0.027,
+      "pace": 59.9
+    },
+    "PHI": {
+      "off_epa": -0.085,
+      "def_epa": 0.081,
+      "pace": 57.3
+    },
+    "PIT": {
+      "off_epa": -0.047,
+      "def_epa": -0.055,
+      "pace": 60.9
+    },
+    "SEA": {
+      "off_epa": 0.026,
+      "def_epa": -0.074,
+      "pace": 59.7
+    },
+    "SF": {
+      "off_epa": 0.187,
+      "def_epa": -0.04,
+      "pace": 59.4
+    },
+    "TB": {
+      "off_epa": -0.043,
+      "def_epa": -0.041,
+      "pace": 63.5
+    },
+    "TEN": {
+      "off_epa": -0.012,
+      "def_epa": 0.106,
+      "pace": 60.2
+    },
+    "WAS": {
+      "off_epa": 0.001,
+      "def_epa": 0.018,
+      "pace": 59.4
+    }
+  }
+}
