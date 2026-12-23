@@ -72,6 +72,14 @@
     }
     .live-badge { display: inline-flex; align-items: center; gap: 0.4rem; font-weight: 600; color: var(--foreground); }
     .dot { width: 0.5rem; height: 0.5rem; border-radius: 999px; background: var(--warning); }
+    .week-section { margin-bottom: 1.75rem; }
+    .week-header {
+      display: flex; align-items: baseline; justify-content: space-between; gap: 0.5rem;
+      padding-bottom: 0.45rem; margin-bottom: 0.75rem;
+      border-bottom: 1px solid var(--border);
+    }
+    .week-title { font-size: 0.95rem; font-weight: 700; color: var(--foreground); letter-spacing: -0.01em; }
+    .week-count { font-size: 0.75rem; color: var(--muted-foreground); }
     .games-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 0.875rem; }
     .card {
       background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
@@ -160,7 +168,7 @@
       </div>
       <div id="summary-text">—</div>
     </div>
-    <div class="games-grid" id="games-grid"></div>
+    <div id="weeks-container"></div>
   </main>
 
   <div class="modal hidden" id="modal-live">
@@ -190,7 +198,7 @@
       const HFA_PTS = 1.5;
       const SPREAD_STD = 13.5;
       const TOTAL_STD = 13.2;
-      const STORAGE_KEY = "edgebook_simple_v6";
+      const STORAGE_KEY = "edgebook_simple_v7";
 
       const TEAM_ABBR = {
         "Arizona Cardinals":"ARI","Atlanta Falcons":"ATL","Baltimore Ravens":"BAL","Buffalo Bills":"BUF",
@@ -207,12 +215,12 @@
       let ratings = DEFAULT_RATINGS;
 
       const SEED_GAMES = [
-        { id:"nfl_det_sf", away_team:"Detroit Lions", away_abbr:"DET", home_team:"San Francisco 49ers", home_abbr:"SF", weather_is_dome:false, weather_wind_mph:7, weather_temp_f:57, dk_spread_home:-3.5, dk_spread_home_odds:-110, dk_spread_away_odds:-110, dk_ml_home:-180, dk_ml_away:150, dk_total:50.5, dk_total_over_odds:-110, dk_total_under_odds:-110 },
-        { id:"nfl_kc_buf", away_team:"Buffalo Bills", away_abbr:"BUF", home_team:"Kansas City Chiefs", home_abbr:"KC", weather_is_dome:false, weather_wind_mph:10, weather_temp_f:38, dk_spread_home:-1.5, dk_spread_home_odds:-110, dk_spread_away_odds:-110, dk_ml_home:-122, dk_ml_away:102, dk_total:48.5, dk_total_over_odds:-110, dk_total_under_odds:-110 },
-        { id:"nfl_jax_hou", away_team:"Jacksonville Jaguars", away_abbr:"JAX", home_team:"Houston Texans", home_abbr:"HOU", weather_is_dome:true, weather_wind_mph:0, weather_temp_f:70, dk_spread_home:1.5, dk_spread_home_odds:-110, dk_spread_away_odds:-110, dk_ml_home:105, dk_ml_away:-125, dk_total:44.5, dk_total_over_odds:-110, dk_total_under_odds:-110 },
-        { id:"nfl_dal_phi", away_team:"Dallas Cowboys", away_abbr:"DAL", home_team:"Philadelphia Eagles", home_abbr:"PHI", weather_is_dome:false, weather_wind_mph:12, weather_temp_f:41, dk_spread_home:2.5, dk_spread_home_odds:-108, dk_spread_away_odds:-112, dk_ml_home:120, dk_ml_away:-142, dk_total:47.5, dk_total_over_odds:-110, dk_total_under_odds:-110 },
-        { id:"nfl_gb_min", away_team:"Green Bay Packers", away_abbr:"GB", home_team:"Minnesota Vikings", home_abbr:"MIN", weather_is_dome:true, weather_wind_mph:0, weather_temp_f:70, dk_spread_home:-1.5, dk_spread_home_odds:-110, dk_spread_away_odds:-110, dk_ml_home:-120, dk_ml_away:100, dk_total:42.5, dk_total_over_odds:-110, dk_total_under_odds:-110 },
-        { id:"nfl_cin_bal", away_team:"Cincinnati Bengals", away_abbr:"CIN", home_team:"Baltimore Ravens", home_abbr:"BAL", weather_is_dome:false, weather_wind_mph:9, weather_temp_f:40, dk_spread_home:2.5, dk_spread_home_odds:-110, dk_spread_away_odds:-110, dk_ml_home:115, dk_ml_away:-135, dk_total:49.5, dk_total_over_odds:-110, dk_total_under_odds:-110 }
+        { id:"nfl_hou_phi_w16", commence_time:"2026-12-24T20:15:00-05:00", away_team:"Houston Texans", away_abbr:"HOU", home_team:"Philadelphia Eagles", home_abbr:"PHI", weather_is_dome:false, weather_wind_mph:9, weather_temp_f:41, dk_spread_home:3.5, dk_spread_home_odds:-110, dk_spread_away_odds:-110, dk_ml_home:155, dk_ml_away:-185, dk_total:41.5, dk_total_over_odds:-110, dk_total_under_odds:-110 },
+        { id:"nfl_gb_chi_w16", commence_time:"2026-12-25T13:00:00-05:00", away_team:"Green Bay Packers", away_abbr:"GB", home_team:"Chicago Bears", home_abbr:"CHI", weather_is_dome:false, weather_wind_mph:11, weather_temp_f:34, dk_spread_home:-1.5, dk_spread_home_odds:-110, dk_spread_away_odds:-110, dk_ml_home:-122, dk_ml_away:102, dk_total:44.5, dk_total_over_odds:-110, dk_total_under_odds:-110 },
+        { id:"nfl_buf_den_w16", commence_time:"2026-12-25T16:30:00-05:00", away_team:"Buffalo Bills", away_abbr:"BUF", home_team:"Denver Broncos", home_abbr:"DEN", weather_is_dome:false, weather_wind_mph:7, weather_temp_f:42, dk_spread_home:2.5, dk_spread_home_odds:-110, dk_spread_away_odds:-110, dk_ml_home:118, dk_ml_away:-140, dk_total:46.5, dk_total_over_odds:-110, dk_total_under_odds:-110 },
+        { id:"nfl_sf_kc_w16", commence_time:"2026-12-27T16:25:00-05:00", away_team:"San Francisco 49ers", away_abbr:"SF", home_team:"Kansas City Chiefs", home_abbr:"KC", weather_is_dome:false, weather_wind_mph:10, weather_temp_f:38, dk_spread_home:1.5, dk_spread_home_odds:-110, dk_spread_away_odds:-110, dk_ml_home:105, dk_ml_away:-125, dk_total:48.5, dk_total_over_odds:-110, dk_total_under_odds:-110 },
+        { id:"nfl_jax_dal_w16", commence_time:"2026-12-27T20:20:00-05:00", away_team:"Jacksonville Jaguars", away_abbr:"JAX", home_team:"Dallas Cowboys", home_abbr:"DAL", weather_is_dome:true, weather_wind_mph:0, weather_temp_f:70, dk_spread_home:2.5, dk_spread_home_odds:-110, dk_spread_away_odds:-110, dk_ml_home:120, dk_ml_away:-142, dk_total:49.5, dk_total_over_odds:-110, dk_total_under_odds:-110 },
+        { id:"nfl_bal_cin_w17", commence_time:"2026-12-31T20:15:00-05:00", away_team:"Baltimore Ravens", away_abbr:"BAL", home_team:"Cincinnati Bengals", home_abbr:"CIN", weather_is_dome:false, weather_wind_mph:8, weather_temp_f:39, dk_spread_home:-3.5, dk_spread_home_odds:-110, dk_spread_away_odds:-110, dk_ml_home:-180, dk_ml_away:150, dk_total:49.5, dk_total_over_odds:-110, dk_total_under_odds:-110 }
       ];
 
       const KEY_MULT = { 3: 2.85, 7: 1.95, 10: 1.45, 6: 1.40, 4: 1.25, 14: 1.35 };
@@ -334,6 +342,29 @@
         return { game: g, proj: p, options, best };
       }
 
+      function getNflWeek(iso) {
+        if (!iso) return { num: 99, label: "Scheduled Games" };
+        const d = new Date(iso);
+        if (isNaN(d)) return { num: 99, label: "Scheduled Games" };
+        // NFL 2026 Week 1 starts Tue Sep 8, 2026 (04:00 UTC) so Thu-Mon games group together cleanly
+        const week1Start = Date.UTC(2026, 8, 8, 4, 0, 0);
+        const diffDays = (d.getTime() - week1Start) / 86400000;
+        const wk = Math.floor(diffDays / 7) + 1;
+        if (wk >= 1 && wk <= 18) return { num: wk, label: `Week ${wk}` };
+        if (wk > 18) return { num: wk, label: `Postseason` };
+        return { num: 99, label: "Scheduled Games" };
+      }
+
+      function fmtKickoff(iso) {
+        if (!iso) return "";
+        const d = new Date(iso);
+        if (isNaN(d)) return "";
+        return d.toLocaleString("en-US", {
+          weekday: "short", month: "short", day: "numeric",
+          hour: "numeric", minute: "2-digit"
+        });
+      }
+
       function render() {
         const isLive = state.mode === "live";
         document.getElementById("live-dot").style.background = isLive ? "var(--success)" : "var(--warning)";
@@ -342,59 +373,89 @@
         let cards = state.games.map(evaluateGame);
         const edgeCount = cards.filter(c => c.best && c.best.ev >= 1.5).length;
         if (filterMode === "edges") cards = cards.filter(c => c.best && c.best.ev > 0);
-        cards.sort((a, b) => (b.best ? b.best.ev : -999) - (a.best ? a.best.ev : -999));
+
+        // Sort strictly chronologically by kickoff time
+        cards.sort((a, b) => {
+          const ta = a.game.commence_time ? new Date(a.game.commence_time).getTime() : Infinity;
+          const tb = b.game.commence_time ? new Date(b.game.commence_time).getTime() : Infinity;
+          return ta - tb;
+        });
 
         document.getElementById("summary-text").textContent = `${state.games.length} games · ${edgeCount} strong edges (≥1.5% EV)`;
 
-        const grid = document.getElementById("games-grid");
+        const container = document.getElementById("weeks-container");
         if (!cards.length) {
-          grid.innerHTML = `<div class="card" style="grid-column:1/-1;text-align:center;color:var(--muted-foreground);">No games currently show a positive EV edge.</div>`;
+          container.innerHTML = `<div class="card" style="text-align:center;color:var(--muted-foreground);">No games currently show a positive EV edge.</div>`;
           return;
         }
 
-        grid.innerHTML = cards.map(({ game: g, proj, options, best }) => {
-          const wx = g.weather_is_dome ? "Dome" : `${g.weather_temp_f}°F · ${g.weather_wind_mph} mph wind`;
-          const isWarn = best && best.ev >= 10;
-          const hasEdge = best && best.ev >= 1.5 && !isWarn;
-          let takeText = "—";
-          if (best) {
-            if (isWarn) takeText = `${best.side} (Verify Injuries)`;
-            else if (best.ev > 0) takeText = best.side;
-            else takeText = `Pass (lean ${best.side})`;
-          }
-          const rows = options.map(o => `
-            <tr>
-              <td>${esc(o.side)}</td>
-              <td class="num mono muted">${esc(o.dk)}</td>
-              <td class="num mono">${esc(o.algo)}</td>
-              <td class="num">${evBadge(o.ev)}</td>
-            </tr>
-          `).join("");
+        // Group sorted games by NFL Week
+        const groups = new Map();
+        for (const c of cards) {
+          const wk = getNflWeek(c.game.commence_time);
+          if (!groups.has(wk.num)) groups.set(wk.num, { label: wk.label, items: [] });
+          groups.get(wk.num).items.push(c);
+        }
+
+        const sortedWeeks = [...groups.entries()].sort((a, b) => a[0] - b[0]);
+
+        container.innerHTML = sortedWeeks.map(([, group]) => {
+          const cardsHtml = group.items.map(({ game: g, proj, options, best }) => {
+            const wx = g.weather_is_dome ? "Dome" : `${g.weather_temp_f}°F · ${g.weather_wind_mph} mph wind`;
+            const ko = fmtKickoff(g.commence_time);
+            const metaLine = ko ? `${ko} · ${wx}` : wx;
+            const isWarn = best && best.ev >= 10;
+            const hasEdge = best && best.ev >= 1.5 && !isWarn;
+            let takeText = "—";
+            if (best) {
+              if (isWarn) takeText = `${best.side} (Verify Injuries)`;
+              else if (best.ev > 0) takeText = best.side;
+              else takeText = `Pass (lean ${best.side})`;
+            }
+            const rows = options.map(o => `
+              <tr>
+                <td>${esc(o.side)}</td>
+                <td class="num mono muted">${esc(o.dk)}</td>
+                <td class="num mono">${esc(o.algo)}</td>
+                <td class="num">${evBadge(o.ev)}</td>
+              </tr>
+            `).join("");
+
+            return `
+              <article class="card">
+                <div class="card-head">
+                  <div>
+                    <div class="matchup">${esc(g.away_team)} @ ${esc(g.home_team)}</div>
+                    <div class="meta">${esc(metaLine)}</div>
+                  </div>
+                  <div class="proj-score">
+                    <small>Algo Projection</small>
+                    ${esc(g.away_abbr)} ${proj.awayScore.toFixed(1)} – ${esc(g.home_abbr)} ${proj.homeScore.toFixed(1)}
+                  </div>
+                </div>
+                <div class="pick-row ${isWarn ? "warn-edge" : hasEdge ? "has-edge" : ""}">
+                  <div>
+                    <div class="pick-label">Algorithm Take</div>
+                    <div class="pick-val">${esc(takeText)}</div>
+                  </div>
+                  ${best ? evBadge(best.ev) : ""}
+                </div>
+                <table>
+                  <thead><tr><th>Bet</th><th class="num">DK Line</th><th class="num">Algo</th><th class="num">EV</th></tr></thead>
+                  <tbody>${rows}</tbody>
+                </table>
+              </article>
+            `;
+          }).join("");
 
           return `
-            <article class="card">
-              <div class="card-head">
-                <div>
-                  <div class="matchup">${esc(g.away_team)} @ ${esc(g.home_team)}</div>
-                  <div class="meta">${esc(wx)}</div>
-                </div>
-                <div class="proj-score">
-                  <small>Algo Projection</small>
-                  ${esc(g.away_abbr)} ${proj.awayScore.toFixed(1)} – ${esc(g.home_abbr)} ${proj.homeScore.toFixed(1)}
-                </div>
+            <section class="week-section">
+              <div class="week-header">
+                <div class="week-title">${esc(group.label)}</div>
+                <div class="week-count">${group.items.length} ${group.items.length === 1 ? "game" : "games"}</div>
               </div>
-              <div class="pick-row ${isWarn ? "warn-edge" : hasEdge ? "has-edge" : ""}">
-                <div>
-                  <div class="pick-label">Algorithm Take</div>
-                  <div class="pick-val">${esc(takeText)}</div>
-                </div>
-                ${best ? evBadge(best.ev) : ""}
-              </div>
-              <table>
-                <thead><tr><th>Bet</th><th class="num">DK Line</th><th class="num">Algo</th><th class="num">EV</th></tr></thead>
-                <tbody>${rows}</tbody>
-              </table>
-            </article>
+              <div class="games-grid">${cardsHtml}</div>
+            </section>
           `;
         }).join("");
       }
@@ -441,7 +502,7 @@
             if (!dk) continue;
             const ha = TEAM_ABBR[ev.home_team] || ev.home_team.slice(0, 3).toUpperCase();
             const aa = TEAM_ABBR[ev.away_team] || ev.away_team.slice(0, 3).toUpperCase();
-            const g = { id: ev.id, away_team: ev.away_team, away_abbr: aa, home_team: ev.home_team, home_abbr: ha, weather_is_dome: false, weather_wind_mph: 6, weather_temp_f: 50 };
+            const g = { id: ev.id, commence_time: ev.commence_time || null, away_team: ev.away_team, away_abbr: aa, home_team: ev.home_team, home_abbr: ha, weather_is_dome: false, weather_wind_mph: 6, weather_temp_f: 50 };
             for (const m of dk.markets || []) {
               if (m.key === "spreads") for (const o of m.outcomes) { if (o.name === ev.home_team) { g.dk_spread_home = o.point; g.dk_spread_home_odds = o.price; } else g.dk_spread_away_odds = o.price; }
               if (m.key === "h2h") for (const o of m.outcomes) { if (o.name === ev.home_team) g.dk_ml_home = o.price; else g.dk_ml_away = o.price; }
