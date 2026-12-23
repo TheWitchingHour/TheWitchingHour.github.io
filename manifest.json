@@ -1,0 +1,9 @@
+{
+  "name": "EdgeBook — NFL Edge Finder",
+  "short_name": "EdgeBook",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0b100e",
+  "theme_color": "#0d1311"
+}
