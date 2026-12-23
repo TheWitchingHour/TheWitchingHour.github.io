@@ -1,4 +1,4 @@
-const CACHE = "edgebook-simple-v2";
+const CACHE = "edgebook-simple-v6";
 self.addEventListener("install", (e) => {
   self.skipWaiting();
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(["./", "./index.html", "./manifest.json"])).catch(() => {}));
@@ -9,5 +9,6 @@ self.addEventListener("activate", (e) => {
 });
 self.addEventListener("fetch", (e) => {
   if (e.request.method !== "GET") return;
+  if (e.request.url.includes("ratings.json")) return;
   e.respondWith(fetch(e.request).catch(() => caches.match(e.request)));
 });

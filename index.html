@@ -21,10 +21,8 @@
       --success: #18a971;
       --warning: #d89626;
       --error: #d45b57;
-      --link: #56b4f5;
       --radius: 0.75rem;
     }
-
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
@@ -34,328 +32,103 @@
       -webkit-font-smoothing: antialiased;
       padding-bottom: 2.5rem;
     }
-
-    .container {
-      max-width: 1080px;
-      margin: 0 auto;
-      padding: 0 1rem;
-    }
-
+    .container { max-width: 1080px; margin: 0 auto; padding: 0 1rem; }
     header {
-      position: sticky;
-      top: 0;
-      z-index: 20;
+      position: sticky; top: 0; z-index: 20;
       background: rgba(11, 16, 14, 0.9);
       backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
       padding: 0.875rem 0;
     }
-
-    .header-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.75rem;
-      flex-wrap: wrap;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 0.625rem;
-    }
-
+    .header-row { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; flex-wrap: wrap; }
+    .brand { display: flex; align-items: center; gap: 0.625rem; }
     .brand-icon {
-      width: 2rem;
-      height: 2rem;
-      border-radius: 0.5rem;
-      background: rgba(24, 169, 113, 0.16);
-      border: 1px solid rgba(24, 169, 113, 0.35);
-      color: var(--success);
-      font-weight: 800;
-      font-size: 0.875rem;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+      width: 2rem; height: 2rem; border-radius: 0.5rem;
+      background: rgba(24, 169, 113, 0.16); border: 1px solid rgba(24, 169, 113, 0.35);
+      color: var(--success); font-weight: 800; font-size: 0.875rem;
+      display: flex; align-items: center; justify-content: center;
     }
-
-    .brand h1 {
-      font-size: 1.05rem;
-      font-weight: 700;
-      letter-spacing: -0.01em;
-    }
-
-    .brand span {
-      font-size: 0.75rem;
-      color: var(--muted-foreground);
-      display: block;
-    }
-
-    .toolbar {
-      display: flex;
-      align-items: center;
-      gap: 0.5rem;
-      flex-wrap: wrap;
-    }
-
+    .brand h1 { font-size: 1.05rem; font-weight: 700; letter-spacing: -0.01em; }
+    .brand span { font-size: 0.75rem; color: var(--muted-foreground); display: block; }
+    .toolbar { display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; }
     .pill-group {
-      display: inline-flex;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 0.5rem;
-      padding: 0.2rem;
-      gap: 0.2rem;
+      display: inline-flex; background: var(--card); border: 1px solid var(--border);
+      border-radius: 0.5rem; padding: 0.2rem; gap: 0.2rem;
     }
-
     .pill {
-      background: transparent;
-      border: none;
-      color: var(--muted-foreground);
-      font-size: 0.75rem;
-      font-weight: 600;
-      padding: 0.35rem 0.65rem;
-      border-radius: 0.35rem;
-      cursor: pointer;
+      background: transparent; border: none; color: var(--muted-foreground);
+      font-size: 0.75rem; font-weight: 600; padding: 0.35rem 0.65rem; border-radius: 0.35rem; cursor: pointer;
     }
-
-    .pill.active {
-      background: var(--secondary);
-      color: var(--foreground);
-    }
-
+    .pill.active { background: var(--secondary); color: var(--foreground); }
     .btn {
-      background: var(--card);
-      border: 1px solid var(--border);
-      color: var(--foreground);
-      font-size: 0.75rem;
-      font-weight: 600;
-      padding: 0.42rem 0.75rem;
-      border-radius: 0.45rem;
-      cursor: pointer;
+      background: var(--card); border: 1px solid var(--border); color: var(--foreground);
+      font-size: 0.75rem; font-weight: 600; padding: 0.42rem 0.75rem; border-radius: 0.45rem; cursor: pointer;
     }
-
     .btn:hover { background: var(--panel); }
-
-    .btn-primary {
-      background: var(--success);
-      border-color: var(--success);
-      color: #062115;
-    }
-
-    .btn-primary:hover { filter: brightness(1.06); }
-
+    .btn-primary { background: var(--success); border-color: var(--success); color: #062115; }
     .status-strip {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.75rem;
-      margin: 1rem 0;
-      flex-wrap: wrap;
-      font-size: 0.8rem;
-      color: var(--muted-foreground);
+      display: flex; align-items: center; justify-content: space-between; gap: 0.75rem;
+      margin: 1rem 0; flex-wrap: wrap; font-size: 0.8rem; color: var(--muted-foreground);
     }
-
-    .live-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.4rem;
-      font-weight: 600;
-      color: var(--foreground);
-    }
-
-    .dot {
-      width: 0.5rem;
-      height: 0.5rem;
-      border-radius: 999px;
-      background: var(--warning);
-    }
-
-    .games-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-      gap: 0.875rem;
-    }
-
+    .live-badge { display: inline-flex; align-items: center; gap: 0.4rem; font-weight: 600; color: var(--foreground); }
+    .dot { width: 0.5rem; height: 0.5rem; border-radius: 999px; background: var(--warning); }
+    .games-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 0.875rem; }
     .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 1rem;
-      display: flex;
-      flex-direction: column;
-      gap: 0.75rem;
+      background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 1rem; display: flex; flex-direction: column; gap: 0.75rem;
     }
-
     .card-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-start;
-      gap: 0.75rem;
-      padding-bottom: 0.65rem;
-      border-bottom: 1px solid var(--border);
+      display: flex; justify-content: space-between; align-items: flex-start; gap: 0.75rem;
+      padding-bottom: 0.65rem; border-bottom: 1px solid var(--border);
     }
-
-    .matchup {
-      font-size: 0.95rem;
-      font-weight: 700;
-    }
-
-    .meta {
-      font-size: 0.75rem;
-      color: var(--muted-foreground);
-      margin-top: 0.15rem;
-    }
-
+    .matchup { font-size: 0.95rem; font-weight: 700; }
+    .meta { font-size: 0.75rem; color: var(--muted-foreground); margin-top: 0.15rem; }
     .proj-score {
-      text-align: right;
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 0.8rem;
-      color: var(--success);
-      font-weight: 700;
-      white-space: nowrap;
+      text-align: right; font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.8rem; color: var(--success); font-weight: 700; white-space: nowrap;
     }
-
-    .proj-score small {
-      display: block;
-      font-family: inherit;
-      font-size: 0.68rem;
-      font-weight: 500;
-      color: var(--muted-foreground);
-    }
-
-    table {
-      width: 100%;
-      border-collapse: collapse;
-    }
-
+    .proj-score small { display: block; font-family: inherit; font-size: 0.68rem; font-weight: 500; color: var(--muted-foreground); }
+    table { width: 100%; border-collapse: collapse; }
     th {
-      text-align: left;
-      font-size: 0.68rem;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      color: var(--muted-foreground);
-      padding: 0 0 0.4rem;
-      font-weight: 600;
+      text-align: left; font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.04em;
+      color: var(--muted-foreground); padding: 0 0 0.4rem; font-weight: 600;
     }
-
     th.num, td.num { text-align: right; }
-
-    td {
-      padding: 0.42rem 0;
-      font-size: 0.8rem;
-      border-top: 1px solid rgba(37, 54, 47, 0.55);
-      vertical-align: middle;
-    }
-
-    .mono {
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-variant-numeric: tabular-nums;
-    }
-
+    td { padding: 0.42rem 0; font-size: 0.8rem; border-top: 1px solid rgba(37, 54, 47, 0.55); vertical-align: middle; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-variant-numeric: tabular-nums; }
     .muted { color: var(--muted-foreground); }
-
     .badge-ev {
-      display: inline-block;
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 0.72rem;
-      font-weight: 700;
-      padding: 0.18rem 0.45rem;
-      border-radius: 0.35rem;
-      white-space: nowrap;
+      display: inline-block; font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.72rem; font-weight: 700; padding: 0.18rem 0.45rem; border-radius: 0.35rem; white-space: nowrap;
     }
-
     .pick-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.5rem;
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: 0.55rem;
-      padding: 0.55rem 0.7rem;
+      display: flex; align-items: center; justify-content: space-between; gap: 0.5rem;
+      background: var(--panel); border: 1px solid var(--border); border-radius: 0.55rem; padding: 0.55rem 0.7rem;
     }
-
-    .pick-row.has-edge {
-      border-color: rgba(24, 169, 113, 0.45);
-      background: rgba(24, 169, 113, 0.08);
-    }
-
-    .pick-label {
-      font-size: 0.68rem;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      color: var(--muted-foreground);
-      font-weight: 600;
-    }
-
-    .pick-val {
-      font-size: 0.85rem;
-      font-weight: 700;
-      color: var(--foreground);
-    }
-
+    .pick-row.has-edge { border-color: rgba(24, 169, 113, 0.45); background: rgba(24, 169, 113, 0.08); }
+    .pick-row.warn-edge { border-color: rgba(216, 150, 38, 0.5); background: rgba(216, 150, 38, 0.09); }
+    .pick-label { font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted-foreground); font-weight: 600; }
+    .pick-val { font-size: 0.85rem; font-weight: 700; color: var(--foreground); }
     .modal {
-      position: fixed;
-      inset: 0;
-      z-index: 50;
-      background: rgba(0, 0, 0, 0.72);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 1rem;
+      position: fixed; inset: 0; z-index: 50; background: rgba(0, 0, 0, 0.72);
+      display: flex; align-items: center; justify-content: center; padding: 1rem;
     }
-
     .modal.hidden { display: none; }
-
     .modal-box {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      max-width: 420px;
-      width: 100%;
-      padding: 1.15rem;
-      display: flex;
-      flex-direction: column;
-      gap: 0.85rem;
+      background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
+      max-width: 420px; width: 100%; padding: 1.15rem; display: flex; flex-direction: column; gap: 0.85rem;
     }
-
     .modal-box h2 { font-size: 1rem; font-weight: 700; }
     .modal-box p { font-size: 0.8rem; color: var(--muted-foreground); }
-
     .input {
-      width: 100%;
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: 0.45rem;
-      color: var(--foreground);
-      padding: 0.5rem 0.65rem;
-      font-size: 0.85rem;
+      width: 100%; background: var(--panel); border: 1px solid var(--border);
+      border-radius: 0.45rem; color: var(--foreground); padding: 0.5rem 0.65rem; font-size: 0.85rem;
     }
-
-    .modal-actions {
-      display: flex;
-      justify-content: flex-end;
-      gap: 0.5rem;
-    }
-
-    .toast-box {
-      position: fixed;
-      bottom: 1rem;
-      right: 1rem;
-      z-index: 60;
-      display: flex;
-      flex-direction: column;
-      gap: 0.4rem;
-    }
-
+    .modal-actions { display: flex; justify-content: flex-end; gap: 0.5rem; }
+    .toast-box { position: fixed; bottom: 1rem; right: 1rem; z-index: 60; display: flex; flex-direction: column; gap: 0.4rem; }
     .toast {
-      background: var(--panel);
-      border: 1px solid var(--success);
-      color: var(--foreground);
-      padding: 0.55rem 0.85rem;
-      border-radius: 0.5rem;
-      font-size: 0.8rem;
-      font-weight: 600;
+      background: var(--panel); border: 1px solid var(--success); color: var(--foreground);
+      padding: 0.55rem 0.85rem; border-radius: 0.5rem; font-size: 0.8rem; font-weight: 600;
     }
   </style>
 </head>
@@ -366,10 +139,9 @@
         <div class="brand-icon">EB</div>
         <div>
           <h1>EdgeBook</h1>
-          <span>NFL Game Edges · Spread, ML &amp; O/U</span>
+          <span>NFL Game Edges · EPA Model</span>
         </div>
       </div>
-
       <div class="toolbar">
         <div class="pill-group" id="edge-filter">
           <button class="pill active" data-filter="all">All Games</button>
@@ -384,18 +156,17 @@
     <div class="status-strip">
       <div class="live-badge">
         <span class="dot" id="live-dot"></span>
-        <span id="live-label">Sample Week 17 Slate</span>
+        <span id="live-label">Sample Slate</span>
       </div>
       <div id="summary-text">—</div>
     </div>
-
     <div class="games-grid" id="games-grid"></div>
   </main>
 
   <div class="modal hidden" id="modal-live">
     <div class="modal-box">
       <h2>DraftKings Live Feed</h2>
-      <p>Optional: enter a free <strong>The Odds API</strong> key to pull live NFL spreads, moneylines, and totals. Stored locally on your device only.</p>
+      <p>Enter a free <strong>The Odds API</strong> key to pull live NFL spreads, moneylines, and totals. Stored locally on your device only.</p>
       <input id="api-key-input" type="password" class="input" placeholder="Paste API key..." />
       <div id="sync-status" class="meta"></div>
       <div class="modal-actions">
@@ -416,12 +187,10 @@
         navigator.serviceWorker.register("./sw.js").catch(() => {});
       }
 
-      const LEAGUE_AVG_PPG = 22.8;
-      const LEAGUE_AVG_PLAYS = 63.0;
-      const HFA_PTS = 2.0;
+      const HFA_PTS = 1.5;
       const SPREAD_STD = 13.5;
       const TOTAL_STD = 13.2;
-      const STORAGE_KEY = "edgebook_simple_v1";
+      const STORAGE_KEY = "edgebook_simple_v6";
 
       const TEAM_ABBR = {
         "Arizona Cardinals":"ARI","Atlanta Falcons":"ATL","Baltimore Ravens":"BAL","Buffalo Bills":"BUF",
@@ -434,44 +203,23 @@
         "Seattle Seahawks":"SEA","Tampa Bay Buccaneers":"TB","Tennessee Titans":"TEN","Washington Commanders":"WAS"
       };
 
-      const TEAM_RATINGS = {
-        ARI: { off: 1.2, def: -1.1, pace: 62.5 }, ATL: { off: 1.4, def: -0.6, pace: 63.0 },
-        BAL: { off: 4.9, def: 1.6, pace: 64.0 },  BUF: { off: 4.9, def: 1.6, pace: 63.6 },
-        CAR: { off: -3.2, def: -3.8, pace: 61.5 }, CHI: { off: -1.0, def: 1.2, pace: 62.0 },
-        CIN: { off: 5.6, def: -1.8, pace: 65.0 }, CLE: { off: -2.8, def: 1.0, pace: 62.2 },
-        DAL: { off: -1.2, def: -0.4, pace: 61.5 }, DEN: { off: 0.4, def: 3.6, pace: 61.0 },
-        DET: { off: 5.8, def: 1.3, pace: 64.8 },  GB:  { off: 3.4, def: 1.5, pace: 62.6 },
-        HOU: { off: 1.6, def: 2.4, pace: 62.0 },  IND: { off: 0.2, def: -1.0, pace: 62.8 },
-        JAX: { off: -1.4, def: -2.6, pace: 62.4 }, KC:  { off: 3.8, def: 2.6, pace: 62.2 },
-        LV:  { off: -2.4, def: -1.2, pace: 61.8 }, LAC: { off: 1.0, def: 2.8, pace: 61.2 },
-        LAR: { off: 3.6, def: -0.2, pace: 63.8 }, MIA: { off: 0.9, def: 0.5, pace: 61.8 },
-        MIN: { off: 2.8, def: 3.0, pace: 63.3 },  NE:  { off: -2.6, def: -0.4, pace: 61.5 },
-        NO:  { off: 0.4, def: -0.8, pace: 62.6 },  NYG: { off: -3.4, def: -1.0, pace: 61.4 },
-        NYJ: { off: -1.6, def: 0.8, pace: 61.0 },  PHI: { off: 3.9, def: 3.3, pace: 62.0 },
-        PIT: { off: 0.6, def: 3.2, pace: 61.2 },  SF:  { off: 3.4, def: 1.8, pace: 62.8 },
-        SEA: { off: 1.1, def: 0.7, pace: 62.6 },  TB:  { off: 2.6, def: -0.4, pace: 63.4 },
-        TEN: { off: -2.2, def: -1.4, pace: 61.6 }, WAS: { off: 3.2, def: -0.3, pace: 63.5 }
-      };
+      const DEFAULT_RATINGS = {"updated": "2026-12-21 (Week 15)", "league_avg_ppg": 22.8, "league_avg_plays": 63.0, "teams": {"SF": {"off_epa": 0.181, "def_epa": -0.03, "pace": 62.8}, "DET": {"off_epa": 0.128, "def_epa": 0.059, "pace": 64.5}, "BUF": {"off_epa": 0.127, "def_epa": 0.035, "pace": 63.4}, "DAL": {"off_epa": 0.126, "def_epa": 0.136, "pace": 63.6}, "CIN": {"off_epa": 0.111, "def_epa": 0.01, "pace": 64.2}, "KC": {"off_epa": 0.102, "def_epa": -0.07, "pace": 62.4}, "CAR": {"off_epa": 0.076, "def_epa": 0.056, "pace": 62.2}, "JAX": {"off_epa": 0.068, "def_epa": -0.083, "pace": 62.8}, "LAR": {"off_epa": 0.057, "def_epa": -0.05, "pace": 63.5}, "CHI": {"off_epa": 0.056, "def_epa": -0.02, "pace": 62.6}, "HOU": {"off_epa": 0.053, "def_epa": 0.016, "pace": 62.4}, "GB": {"off_epa": 0.035, "def_epa": 0.007, "pace": 62.7}, "SEA": {"off_epa": 0.03, "def_epa": -0.059, "pace": 62.5}, "NE": {"off_epa": 0.025, "def_epa": 0.015, "pace": 61.9}, "NYG": {"off_epa": 0.019, "def_epa": 0.039, "pace": 61.8}, "DEN": {"off_epa": 0.011, "def_epa": -0.021, "pace": 61.4}, "BAL": {"off_epa": 0.01, "def_epa": 0.042, "pace": 63.2}, "WAS": {"off_epa": 0.006, "def_epa": 0.026, "pace": 63.1}, "NYJ": {"off_epa": 0.001, "def_epa": 0.059, "pace": 61.5}, "LV": {"off_epa": -0.001, "def_epa": 0.096, "pace": 61.8}, "TEN": {"off_epa": -0.01, "def_epa": 0.119, "pace": 61.6}, "CLE": {"off_epa": -0.011, "def_epa": -0.02, "pace": 62.0}, "NO": {"off_epa": -0.02, "def_epa": 0.079, "pace": 62.5}, "TB": {"off_epa": -0.024, "def_epa": -0.037, "pace": 63.0}, "PIT": {"off_epa": -0.032, "def_epa": -0.039, "pace": 61.3}, "ARI": {"off_epa": -0.04, "def_epa": 0.107, "pace": 62.7}, "MIN": {"off_epa": -0.057, "def_epa": -0.087, "pace": 62.2}, "PHI": {"off_epa": -0.067, "def_epa": 0.078, "pace": 62.0}, "ATL": {"off_epa": -0.068, "def_epa": 0.04, "pace": 62.8}, "MIA": {"off_epa": -0.072, "def_epa": 0.071, "pace": 61.7}, "IND": {"off_epa": -0.078, "def_epa": 0.02, "pace": 62.6}, "LAC": {"off_epa": -0.098, "def_epa": 0.052, "pace": 61.2}}};
+      let ratings = DEFAULT_RATINGS;
 
       const SEED_GAMES = [
-        { id:"nfl_kc_buf", away_team:"Buffalo Bills", away_abbr:"BUF", home_team:"Kansas City Chiefs", home_abbr:"KC", weather_is_dome:false, weather_wind_mph:10, weather_temp_f:38, home_off_rating:3.8, home_def_rating:2.6, away_off_rating:4.9, away_def_rating:1.6, home_pace:62.2, away_pace:63.6, home_injury_adj:0, away_injury_adj:-0.5, rest_adj_home:0.5, dk_spread_home:-2.5, dk_spread_home_odds:-110, dk_spread_away_odds:-110, dk_ml_home:-142, dk_ml_away:120, dk_total:48.5, dk_total_over_odds:-110, dk_total_under_odds:-110 },
-        { id:"nfl_det_sf", away_team:"Detroit Lions", away_abbr:"DET", home_team:"San Francisco 49ers", home_abbr:"SF", weather_is_dome:false, weather_wind_mph:7, weather_temp_f:57, home_off_rating:3.4, home_def_rating:1.8, away_off_rating:5.8, away_def_rating:1.3, home_pace:62.8, away_pace:64.8, home_injury_adj:-1.2, away_injury_adj:0, rest_adj_home:0, dk_spread_home:1.5, dk_spread_home_odds:-108, dk_spread_away_odds:-112, dk_ml_home:105, dk_ml_away:-125, dk_total:50.5, dk_total_over_odds:-110, dk_total_under_odds:-110 },
-        { id:"nfl_phi_bal", away_team:"Philadelphia Eagles", away_abbr:"PHI", home_team:"Baltimore Ravens", home_abbr:"BAL", weather_is_dome:false, weather_wind_mph:15, weather_temp_f:41, home_off_rating:4.9, home_def_rating:1.6, away_off_rating:3.9, away_def_rating:3.3, home_pace:64.0, away_pace:62.0, home_injury_adj:0, away_injury_adj:-0.3, rest_adj_home:0, dk_spread_home:-3.0, dk_spread_home_odds:-108, dk_spread_away_odds:-112, dk_ml_home:-155, dk_ml_away:130, dk_total:49.5, dk_total_over_odds:-108, dk_total_under_odds:-112 },
-        { id:"nfl_gb_min", away_team:"Green Bay Packers", away_abbr:"GB", home_team:"Minnesota Vikings", home_abbr:"MIN", weather_is_dome:true, weather_wind_mph:0, weather_temp_f:70, home_off_rating:2.8, home_def_rating:3.0, away_off_rating:3.4, away_def_rating:1.5, home_pace:63.3, away_pace:62.6, home_injury_adj:0, away_injury_adj:-0.4, rest_adj_home:0, dk_spread_home:-3.0, dk_spread_home_odds:-112, dk_spread_away_odds:-108, dk_ml_home:-162, dk_ml_away:136, dk_total:46.5, dk_total_over_odds:-110, dk_total_under_odds:-110 },
-        { id:"nfl_cin_den", away_team:"Denver Broncos", away_abbr:"DEN", home_team:"Cincinnati Bengals", home_abbr:"CIN", weather_is_dome:false, weather_wind_mph:8, weather_temp_f:34, home_off_rating:5.6, home_def_rating:-1.8, away_off_rating:0.4, away_def_rating:3.6, home_pace:65.0, away_pace:61.0, home_injury_adj:0, away_injury_adj:0, rest_adj_home:0, dk_spread_home:-3.5, dk_spread_home_odds:-105, dk_spread_away_odds:-115, dk_ml_home:-175, dk_ml_away:145, dk_total:49.0, dk_total_over_odds:-110, dk_total_under_odds:-110 },
-        { id:"nfl_sea_lar", away_team:"Seattle Seahawks", away_abbr:"SEA", home_team:"Los Angeles Rams", home_abbr:"LAR", weather_is_dome:true, weather_wind_mph:0, weather_temp_f:70, home_off_rating:3.6, home_def_rating:-0.2, away_off_rating:1.1, away_def_rating:0.7, home_pace:63.8, away_pace:62.6, home_injury_adj:0, away_injury_adj:-0.8, rest_adj_home:0, dk_spread_home:-6.0, dk_spread_home_odds:-110, dk_spread_away_odds:-110, dk_ml_home:-258, dk_ml_away:210, dk_total:47.0, dk_total_over_odds:-112, dk_total_under_odds:-108 },
-        { id:"nfl_dal_was", away_team:"Dallas Cowboys", away_abbr:"DAL", home_team:"Washington Commanders", home_abbr:"WAS", weather_is_dome:false, weather_wind_mph:11, weather_temp_f:43, home_off_rating:3.2, home_def_rating:-0.3, away_off_rating:-1.2, away_def_rating:-0.4, home_pace:63.5, away_pace:61.5, home_injury_adj:0, away_injury_adj:-1.2, rest_adj_home:0.5, dk_spread_home:-6.5, dk_spread_home_odds:-110, dk_spread_away_odds:-110, dk_ml_home:-290, dk_ml_away:235, dk_total:45.5, dk_total_over_odds:-110, dk_total_under_odds:-110 },
-        { id:"nfl_mia_hou", away_team:"Miami Dolphins", away_abbr:"MIA", home_team:"Houston Texans", home_abbr:"HOU", weather_is_dome:true, weather_wind_mph:0, weather_temp_f:70, home_off_rating:1.6, home_def_rating:2.4, away_off_rating:0.9, away_def_rating:0.5, home_pace:62.0, away_pace:61.8, home_injury_adj:0, away_injury_adj:-0.6, rest_adj_home:0, dk_spread_home:-4.0, dk_spread_home_odds:-110, dk_spread_away_odds:-110, dk_ml_home:-205, dk_ml_away:170, dk_total:43.5, dk_total_over_odds:-110, dk_total_under_odds:-110 }
+        { id:"nfl_det_sf", away_team:"Detroit Lions", away_abbr:"DET", home_team:"San Francisco 49ers", home_abbr:"SF", weather_is_dome:false, weather_wind_mph:7, weather_temp_f:57, dk_spread_home:-3.5, dk_spread_home_odds:-110, dk_spread_away_odds:-110, dk_ml_home:-180, dk_ml_away:150, dk_total:50.5, dk_total_over_odds:-110, dk_total_under_odds:-110 },
+        { id:"nfl_kc_buf", away_team:"Buffalo Bills", away_abbr:"BUF", home_team:"Kansas City Chiefs", home_abbr:"KC", weather_is_dome:false, weather_wind_mph:10, weather_temp_f:38, dk_spread_home:-1.5, dk_spread_home_odds:-110, dk_spread_away_odds:-110, dk_ml_home:-122, dk_ml_away:102, dk_total:48.5, dk_total_over_odds:-110, dk_total_under_odds:-110 },
+        { id:"nfl_jax_hou", away_team:"Jacksonville Jaguars", away_abbr:"JAX", home_team:"Houston Texans", home_abbr:"HOU", weather_is_dome:true, weather_wind_mph:0, weather_temp_f:70, dk_spread_home:1.5, dk_spread_home_odds:-110, dk_spread_away_odds:-110, dk_ml_home:105, dk_ml_away:-125, dk_total:44.5, dk_total_over_odds:-110, dk_total_under_odds:-110 },
+        { id:"nfl_dal_phi", away_team:"Dallas Cowboys", away_abbr:"DAL", home_team:"Philadelphia Eagles", home_abbr:"PHI", weather_is_dome:false, weather_wind_mph:12, weather_temp_f:41, dk_spread_home:2.5, dk_spread_home_odds:-108, dk_spread_away_odds:-112, dk_ml_home:120, dk_ml_away:-142, dk_total:47.5, dk_total_over_odds:-110, dk_total_under_odds:-110 },
+        { id:"nfl_gb_min", away_team:"Green Bay Packers", away_abbr:"GB", home_team:"Minnesota Vikings", home_abbr:"MIN", weather_is_dome:true, weather_wind_mph:0, weather_temp_f:70, dk_spread_home:-1.5, dk_spread_home_odds:-110, dk_spread_away_odds:-110, dk_ml_home:-120, dk_ml_away:100, dk_total:42.5, dk_total_over_odds:-110, dk_total_under_odds:-110 },
+        { id:"nfl_cin_bal", away_team:"Cincinnati Bengals", away_abbr:"CIN", home_team:"Baltimore Ravens", home_abbr:"BAL", weather_is_dome:false, weather_wind_mph:9, weather_temp_f:40, dk_spread_home:2.5, dk_spread_home_odds:-110, dk_spread_away_odds:-110, dk_ml_home:115, dk_ml_away:-135, dk_total:49.5, dk_total_over_odds:-110, dk_total_under_odds:-110 }
       ];
 
       const KEY_MULT = { 3: 2.85, 7: 1.95, 10: 1.45, 6: 1.40, 4: 1.25, 14: 1.35 };
 
       function erf(x) {
-        const sign = x >= 0 ? 1 : -1;
-        const a = Math.abs(x);
-        const t = 1 / (1 + 0.3275911 * a);
-        const y = 1 - (((((1.061405429 * t - 1.453152027) * t) + 1.421413741) * t - 0.284496736) * t + 0.254829592) * t * Math.exp(-a * a);
-        return sign * y;
+        const sign = x >= 0 ? 1 : -1, a = Math.abs(x), t = 1 / (1 + 0.3275911 * a);
+        return sign * (1 - (((((1.061405429 * t - 1.453152027) * t) + 1.421413741) * t - 0.284496736) * t + 0.254829592) * t * Math.exp(-a * a));
       }
       function normalCdf(x, m = 0, s = 1) { return s <= 0 ? (x >= m ? 1 : 0) : 0.5 * (1 + erf((x - m) / (s * Math.SQRT2))); }
       function amToDec(o) { return o > 0 ? 1 + o / 100 : 1 + 100 / Math.abs(o); }
@@ -479,64 +227,46 @@
       function probToAm(p) { return decToAm(1 / Math.min(Math.max(p, 0.001), 0.999)); }
 
       function nflMarginDist(pm) {
-        const out = [];
-        let sum = 0;
+        const out = []; let sum = 0;
         for (let m = -49; m <= 49; m++) {
           let p = normalCdf(m + 0.5, pm, SPREAD_STD) - normalCdf(m - 0.5, pm, SPREAD_STD);
-          if (m === 0) p *= 0.22;
-          else if (KEY_MULT[Math.abs(m)]) p *= KEY_MULT[Math.abs(m)];
-          p = Math.max(p, 1e-12);
-          out.push([m, p]);
-          sum += p;
+          if (m === 0) p *= 0.22; else if (KEY_MULT[Math.abs(m)]) p *= KEY_MULT[Math.abs(m)];
+          p = Math.max(p, 1e-12); out.push([m, p]); sum += p;
         }
         return out.map(([m, p]) => [m, p / sum]);
       }
-
       function spreadProbs(pm, line, side) {
         let pw = 0, pl = 0;
         for (const [m, p] of nflMarginDist(pm)) {
           const d = side === "home" ? m + line : -m + line;
-          if (d > 1e-9) pw += p;
-          else if (d < -1e-9) pl += p;
+          if (d > 1e-9) pw += p; else if (d < -1e-9) pl += p;
         }
         return [pw, pl];
       }
-
       function totalProbs(pt, line, side) {
         const isInt = Math.abs(line - Math.round(line)) < 1e-6;
         let pO, pU;
-        if (isInt) {
-          pO = 1 - normalCdf(line + 0.5, pt, TOTAL_STD);
-          pU = normalCdf(line - 0.5, pt, TOTAL_STD);
-        } else {
-          pO = 1 - normalCdf(line, pt, TOTAL_STD);
-          pU = normalCdf(line, pt, TOTAL_STD);
-        }
+        if (isInt) { pO = 1 - normalCdf(line + 0.5, pt, TOTAL_STD); pU = normalCdf(line - 0.5, pt, TOTAL_STD); }
+        else { pO = 1 - normalCdf(line, pt, TOTAL_STD); pU = normalCdf(line, pt, TOTAL_STD); }
         return side === "over" ? [pO, pU] : [pU, pO];
       }
-
-      function calcEV(pw, pl, dkOdds) {
-        const b = amToDec(dkOdds) - 1;
-        return (pw * b - pl) * 100;
-      }
+      function calcEV(pw, pl, dkOdds) { return (pw * (amToDec(dkOdds) - 1) - pl) * 100; }
 
       function projectGame(g) {
-        const hr = TEAM_RATINGS[g.home_abbr] || { off: 0, def: 0, pace: 63 };
-        const ar = TEAM_RATINGS[g.away_abbr] || { off: 0, def: 0, pace: 63 };
-        const hOff = g.home_off_rating || hr.off;
-        const hDef = g.home_def_rating || hr.def;
-        const aOff = g.away_off_rating || ar.off;
-        const aDef = g.away_def_rating || ar.def;
-        const hPace = (g.home_pace && g.home_pace !== 63) ? g.home_pace : hr.pace;
-        const aPace = (g.away_pace && g.away_pace !== 63) ? g.away_pace : ar.pace;
+        const t = ratings.teams || DEFAULT_RATINGS.teams;
+        const avgPpg = ratings.league_avg_ppg || 22.8;
+        const hr = t[g.home_abbr] || { off_epa: 0, def_epa: 0, pace: 62.5 };
+        const ar = t[g.away_abbr] || { off_epa: 0, def_epa: 0, pace: 62.5 };
+        const expPlays = (hr.pace + ar.pace) / 2;
         const wind = g.weather_is_dome ? 0 : (Number(g.weather_wind_mph) || 0);
-        const windPen = wind >= 12 ? Math.min(7.5, (wind - 11) * 0.42) : 0;
-        const pace = Math.max(0.88, Math.min(1.12, ((hPace + aPace) / 2) / LEAGUE_AVG_PLAYS));
-        const rh = (LEAGUE_AVG_PPG + hOff - aDef) * pace + HFA_PTS * 0.5 + (g.home_injury_adj || 0) + (g.rest_adj_home || 0) * 0.5 - windPen * 0.5;
-        const ra = (LEAGUE_AVG_PPG + aOff - hDef) * pace - HFA_PTS * 0.5 + (g.away_injury_adj || 0) - (g.rest_adj_home || 0) * 0.5 - windPen * 0.5;
-        const margin = rh - ra;
-        const total = Math.max(28, rh + ra);
-        return { homeScore: (total + margin) / 2, awayScore: (total - margin) / 2, margin, total };
+        const windPen = wind >= 12 ? Math.min(6.0, (wind - 11) * 0.4) : 0;
+
+        // EPA-to-Points model anchored to league mean with 0.65 regression to prevent blowouts
+        const hPts = avgPpg + ((hr.off_epa + ar.def_epa) * expPlays * 0.65) + (HFA_PTS * 0.5) - (windPen * 0.5);
+        const aPts = avgPpg + ((ar.off_epa + hr.def_epa) * expPlays * 0.65) - (HFA_PTS * 0.5) - (windPen * 0.5);
+        const homeScore = Math.max(10, hPts);
+        const awayScore = Math.max(10, aPts);
+        return { homeScore, awayScore, margin: homeScore - awayScore, total: homeScore + awayScore };
       }
 
       function fmtSign(v) {
@@ -544,19 +274,13 @@
         const s = (v > 0 ? "+" : "") + v.toFixed(1);
         return s.endsWith(".0") ? s.slice(0, -2) : s;
       }
-
-      function fmtOdds(n) {
-        return n == null ? "—" : (n > 0 ? `+${n}` : `${n}`);
-      }
-
-      function esc(v) {
-        return String(v ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
-      }
-
+      function fmtOdds(n) { return n == null ? "—" : (n > 0 ? `+${n}` : `${n}`); }
+      function esc(v) { return String(v ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
       function evBadge(ev) {
         let bg = "var(--secondary)", fg = "var(--muted-foreground)";
-        if (ev >= 2) { bg = "rgba(24,169,113,0.18)"; fg = "var(--success)"; }
-        else if (ev > 0) { bg = "rgba(216,150,38,0.18)"; fg = "var(--warning)"; }
+        if (ev >= 10) { bg = "rgba(216,150,38,0.2)"; fg = "var(--warning)"; }
+        else if (ev >= 1.5) { bg = "rgba(24,169,113,0.18)"; fg = "var(--success)"; }
+        else if (ev > 0) { bg = "rgba(216,150,38,0.16)"; fg = "var(--warning)"; }
         else if (ev <= -2) { bg = "rgba(212,91,87,0.16)"; fg = "var(--error)"; }
         return `<span class="badge-ev" style="background:${bg};color:${fg};">${ev > 0 ? "+" : ""}${ev.toFixed(1)}%</span>`;
       }
@@ -571,17 +295,10 @@
         } catch (e) {}
         return { games: JSON.parse(JSON.stringify(SEED_GAMES)), mode: "sample", apiKey: "" };
       }
-
-      function saveState() {
-        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
-      }
-
+      function saveState() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {} }
       function toast(msg) {
-        const el = document.createElement("div");
-        el.className = "toast";
-        el.textContent = msg;
-        document.getElementById("toast-box").appendChild(el);
-        setTimeout(() => el.remove(), 2800);
+        const el = document.createElement("div"); el.className = "toast"; el.textContent = msg;
+        document.getElementById("toast-box").appendChild(el); setTimeout(() => el.remove(), 2800);
       }
 
       let state = loadState();
@@ -590,39 +307,29 @@
       function evaluateGame(g) {
         const p = projectGame(g);
         const options = [];
-
         if (g.dk_spread_home != null && g.dk_spread_home_odds != null) {
-          const sh = Number(g.dk_spread_home);
-          const sa = -sh;
-          const oh = Number(g.dk_spread_home_odds);
-          const oa = Number(g.dk_spread_away_odds ?? -110);
+          const sh = Number(g.dk_spread_home), sa = -sh;
+          const oh = Number(g.dk_spread_home_odds), oa = Number(g.dk_spread_away_odds ?? -110);
           const [hw, hl] = spreadProbs(p.margin, sh, "home");
           const [aw, al] = spreadProbs(p.margin, sa, "away");
-          options.push({ market: "Spread", side: `${g.home_abbr} ${fmtSign(sh)}`, dk: `${fmtSign(sh)} (${fmtOdds(oh)})`, algo: fmtSign(-p.margin), ev: calcEV(hw, hl, oh) });
-          options.push({ market: "Spread", side: `${g.away_abbr} ${fmtSign(sa)}`, dk: `${fmtSign(sa)} (${fmtOdds(oa)})`, algo: fmtSign(p.margin), ev: calcEV(aw, al, oa) });
+          options.push({ side: `${g.home_abbr} ${fmtSign(sh)}`, dk: `${fmtSign(sh)} (${fmtOdds(oh)})`, algo: fmtSign(-p.margin), ev: calcEV(hw, hl, oh) });
+          options.push({ side: `${g.away_abbr} ${fmtSign(sa)}`, dk: `${fmtSign(sa)} (${fmtOdds(oa)})`, algo: fmtSign(p.margin), ev: calcEV(aw, al, oa) });
         }
-
         if (g.dk_ml_home != null && g.dk_ml_away != null) {
-          const mh = Number(g.dk_ml_home);
-          const ma = Number(g.dk_ml_away);
+          const mh = Number(g.dk_ml_home), ma = Number(g.dk_ml_away);
           const [hw, hl] = spreadProbs(p.margin, 0, "home");
           const [aw, al] = spreadProbs(p.margin, 0, "away");
-          const hFair = probToAm(hw / Math.max(hw + hl, 1e-6));
-          const aFair = probToAm(aw / Math.max(aw + al, 1e-6));
-          options.push({ market: "Moneyline", side: `${g.home_abbr} ML`, dk: fmtOdds(mh), algo: `Fair ${fmtOdds(hFair)}`, ev: calcEV(hw, hl, mh) });
-          options.push({ market: "Moneyline", side: `${g.away_abbr} ML`, dk: fmtOdds(ma), algo: `Fair ${fmtOdds(aFair)}`, ev: calcEV(aw, al, ma) });
+          options.push({ side: `${g.home_abbr} ML`, dk: fmtOdds(mh), algo: `Fair ${fmtOdds(probToAm(hw / Math.max(hw + hl, 1e-6)))}`, ev: calcEV(hw, hl, mh) });
+          options.push({ side: `${g.away_abbr} ML`, dk: fmtOdds(ma), algo: `Fair ${fmtOdds(probToAm(aw / Math.max(aw + al, 1e-6)))}`, ev: calcEV(aw, al, ma) });
         }
-
         if (g.dk_total != null && g.dk_total_over_odds != null) {
           const tot = Number(g.dk_total);
-          const oo = Number(g.dk_total_over_odds);
-          const uo = Number(g.dk_total_under_odds ?? -110);
+          const oo = Number(g.dk_total_over_odds), uo = Number(g.dk_total_under_odds ?? -110);
           const [ow, ol] = totalProbs(p.total, tot, "over");
           const [uw, ul] = totalProbs(p.total, tot, "under");
-          options.push({ market: "O/U", side: `Over ${tot}`, dk: `O ${tot} (${fmtOdds(oo)})`, algo: `${p.total.toFixed(1)} pts`, ev: calcEV(ow, ol, oo) });
-          options.push({ market: "O/U", side: `Under ${tot}`, dk: `U ${tot} (${fmtOdds(uo)})`, algo: `${p.total.toFixed(1)} pts`, ev: calcEV(uw, ul, uo) });
+          options.push({ side: `Over ${tot}`, dk: `O ${tot} (${fmtOdds(oo)})`, algo: `${p.total.toFixed(1)} pts`, ev: calcEV(ow, ol, oo) });
+          options.push({ side: `Under ${tot}`, dk: `U ${tot} (${fmtOdds(uo)})`, algo: `${p.total.toFixed(1)} pts`, ev: calcEV(uw, ul, uo) });
         }
-
         const best = [...options].sort((a, b) => b.ev - a.ev)[0] || null;
         return { game: g, proj: p, options, best };
       }
@@ -630,14 +337,14 @@
       function render() {
         const isLive = state.mode === "live";
         document.getElementById("live-dot").style.background = isLive ? "var(--success)" : "var(--warning)";
-        document.getElementById("live-label").textContent = isLive ? "Live DraftKings Feed" : "Sample Week 17 Slate";
+        document.getElementById("live-label").textContent = `${isLive ? "Live DK Feed" : "Sample Slate"} · Ratings: ${ratings.updated || "Built-in"}`;
 
         let cards = state.games.map(evaluateGame);
-        const edgeCount = cards.filter(c => c.best && c.best.ev > 0).length;
+        const edgeCount = cards.filter(c => c.best && c.best.ev >= 1.5).length;
         if (filterMode === "edges") cards = cards.filter(c => c.best && c.best.ev > 0);
         cards.sort((a, b) => (b.best ? b.best.ev : -999) - (a.best ? a.best.ev : -999));
 
-        document.getElementById("summary-text").textContent = `${state.games.length} games · ${edgeCount} with positive EV`;
+        document.getElementById("summary-text").textContent = `${state.games.length} games · ${edgeCount} strong edges (≥1.5% EV)`;
 
         const grid = document.getElementById("games-grid");
         if (!cards.length) {
@@ -647,7 +354,14 @@
 
         grid.innerHTML = cards.map(({ game: g, proj, options, best }) => {
           const wx = g.weather_is_dome ? "Dome" : `${g.weather_temp_f}°F · ${g.weather_wind_mph} mph wind`;
-          const hasEdge = best && best.ev > 0;
+          const isWarn = best && best.ev >= 10;
+          const hasEdge = best && best.ev >= 1.5 && !isWarn;
+          let takeText = "—";
+          if (best) {
+            if (isWarn) takeText = `${best.side} (Verify Injuries)`;
+            else if (best.ev > 0) takeText = best.side;
+            else takeText = `Pass (lean ${best.side})`;
+          }
           const rows = options.map(o => `
             <tr>
               <td>${esc(o.side)}</td>
@@ -669,24 +383,15 @@
                   ${esc(g.away_abbr)} ${proj.awayScore.toFixed(1)} – ${esc(g.home_abbr)} ${proj.homeScore.toFixed(1)}
                 </div>
               </div>
-
-              <div class="pick-row ${hasEdge ? "has-edge" : ""}">
+              <div class="pick-row ${isWarn ? "warn-edge" : hasEdge ? "has-edge" : ""}">
                 <div>
                   <div class="pick-label">Algorithm Take</div>
-                  <div class="pick-val">${best ? (best.ev > 0 ? esc(best.side) : `Pass (lean ${esc(best.side)})`) : "—"}</div>
+                  <div class="pick-val">${esc(takeText)}</div>
                 </div>
                 ${best ? evBadge(best.ev) : ""}
               </div>
-
               <table>
-                <thead>
-                  <tr>
-                    <th>Bet</th>
-                    <th class="num">DK Line</th>
-                    <th class="num">Algo</th>
-                    <th class="num">EV</th>
-                  </tr>
-                </thead>
+                <thead><tr><th>Bet</th><th class="num">DK Line</th><th class="num">Algo</th><th class="num">EV</th></tr></thead>
                 <tbody>${rows}</tbody>
               </table>
             </article>
@@ -694,9 +399,14 @@
         }).join("");
       }
 
+      // Auto-load weekly updated ratings.json if present in the GitHub Pages repo
+      fetch("./ratings.json?t=" + Date.now())
+        .then(r => r.ok ? r.json() : null)
+        .then(data => { if (data && data.teams) { ratings = data; render(); } })
+        .catch(() => {});
+
       document.getElementById("edge-filter").addEventListener("click", (e) => {
-        const btn = e.target.closest(".pill");
-        if (!btn) return;
+        const btn = e.target.closest(".pill"); if (!btn) return;
         filterMode = btn.dataset.filter;
         document.querySelectorAll("#edge-filter .pill").forEach(p => p.classList.toggle("active", p === btn));
         render();
@@ -712,18 +422,14 @@
 
       document.getElementById("btn-reset").addEventListener("click", () => {
         state = { games: JSON.parse(JSON.stringify(SEED_GAMES)), mode: "sample", apiKey: state.apiKey || "" };
-        saveState();
-        render();
-        modal.classList.add("hidden");
-        toast("Reset to sample Week 17 slate.");
+        saveState(); render(); modal.classList.add("hidden"); toast("Reset to sample slate.");
       });
 
       document.getElementById("btn-sync").addEventListener("click", async () => {
         const key = document.getElementById("api-key-input").value.trim();
         const status = document.getElementById("sync-status");
         if (!key) { status.textContent = "Enter your The Odds API key first."; return; }
-        state.apiKey = key;
-        saveState();
+        state.apiKey = key; saveState();
         status.textContent = "Fetching DraftKings NFL lines...";
         try {
           const res = await fetch(`https://api.the-odds-api.com/v4/sports/americanfootball_nfl/odds?apiKey=${encodeURIComponent(key)}&bookmakers=draftkings&markets=h2h,spreads,totals&oddsFormat=american`);
@@ -735,24 +441,7 @@
             if (!dk) continue;
             const ha = TEAM_ABBR[ev.home_team] || ev.home_team.slice(0, 3).toUpperCase();
             const aa = TEAM_ABBR[ev.away_team] || ev.away_team.slice(0, 3).toUpperCase();
-            const hr = TEAM_RATINGS[ha] || { off: 0, def: 0, pace: 63 };
-            const ar = TEAM_RATINGS[aa] || { off: 0, def: 0, pace: 63 };
-            const existing = state.games.find(x => x.home_abbr === ha && x.away_abbr === aa);
-            const base = existing ? {
-              ...existing,
-              home_off_rating: existing.home_off_rating || hr.off,
-              home_def_rating: existing.home_def_rating || hr.def,
-              away_off_rating: existing.away_off_rating || ar.off,
-              away_def_rating: existing.away_def_rating || ar.def,
-              home_pace: existing.home_pace && existing.home_pace !== 63 ? existing.home_pace : hr.pace,
-              away_pace: existing.away_pace && existing.away_pace !== 63 ? existing.away_pace : ar.pace
-            } : {
-              id: ev.id, away_team: ev.away_team, away_abbr: aa, home_team: ev.home_team, home_abbr: ha,
-              weather_is_dome: false, weather_wind_mph: 6, weather_temp_f: 50,
-              home_off_rating: hr.off, home_def_rating: hr.def, away_off_rating: ar.off, away_def_rating: ar.def,
-              home_pace: hr.pace, away_pace: ar.pace, home_injury_adj: 0, away_injury_adj: 0, rest_adj_home: 0
-            };
-            const g = { ...base };
+            const g = { id: ev.id, away_team: ev.away_team, away_abbr: aa, home_team: ev.home_team, home_abbr: ha, weather_is_dome: false, weather_wind_mph: 6, weather_temp_f: 50 };
             for (const m of dk.markets || []) {
               if (m.key === "spreads") for (const o of m.outcomes) { if (o.name === ev.home_team) { g.dk_spread_home = o.point; g.dk_spread_home_odds = o.price; } else g.dk_spread_away_odds = o.price; }
               if (m.key === "h2h") for (const o of m.outcomes) { if (o.name === ev.home_team) g.dk_ml_home = o.price; else g.dk_ml_away = o.price; }
@@ -761,18 +450,10 @@
             synced.push(g);
           }
           if (synced.length) {
-            state.games = synced;
-            state.mode = "live";
-            saveState();
-            render();
-            status.textContent = `Synced ${synced.length} games.`;
-            toast(`Synced ${synced.length} live games.`);
-          } else {
-            status.textContent = "No DraftKings NFL games returned.";
-          }
-        } catch (err) {
-          status.textContent = `Sync failed: ${err.message}`;
-        }
+            state.games = synced; state.mode = "live"; saveState(); render();
+            status.textContent = `Synced ${synced.length} games.`; toast(`Synced ${synced.length} live games.`);
+          } else status.textContent = "No DraftKings NFL games returned.";
+        } catch (err) { status.textContent = `Sync failed: ${err.message}`; }
       });
 
       render();
