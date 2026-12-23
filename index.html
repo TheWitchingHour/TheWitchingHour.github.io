@@ -434,6 +434,25 @@
         "Seattle Seahawks":"SEA","Tampa Bay Buccaneers":"TB","Tennessee Titans":"TEN","Washington Commanders":"WAS"
       };
 
+      const TEAM_RATINGS = {
+        ARI: { off: 1.2, def: -1.1, pace: 62.5 }, ATL: { off: 1.4, def: -0.6, pace: 63.0 },
+        BAL: { off: 4.9, def: 1.6, pace: 64.0 },  BUF: { off: 4.9, def: 1.6, pace: 63.6 },
+        CAR: { off: -3.2, def: -3.8, pace: 61.5 }, CHI: { off: -1.0, def: 1.2, pace: 62.0 },
+        CIN: { off: 5.6, def: -1.8, pace: 65.0 }, CLE: { off: -2.8, def: 1.0, pace: 62.2 },
+        DAL: { off: -1.2, def: -0.4, pace: 61.5 }, DEN: { off: 0.4, def: 3.6, pace: 61.0 },
+        DET: { off: 5.8, def: 1.3, pace: 64.8 },  GB:  { off: 3.4, def: 1.5, pace: 62.6 },
+        HOU: { off: 1.6, def: 2.4, pace: 62.0 },  IND: { off: 0.2, def: -1.0, pace: 62.8 },
+        JAX: { off: -1.4, def: -2.6, pace: 62.4 }, KC:  { off: 3.8, def: 2.6, pace: 62.2 },
+        LV:  { off: -2.4, def: -1.2, pace: 61.8 }, LAC: { off: 1.0, def: 2.8, pace: 61.2 },
+        LAR: { off: 3.6, def: -0.2, pace: 63.8 }, MIA: { off: 0.9, def: 0.5, pace: 61.8 },
+        MIN: { off: 2.8, def: 3.0, pace: 63.3 },  NE:  { off: -2.6, def: -0.4, pace: 61.5 },
+        NO:  { off: 0.4, def: -0.8, pace: 62.6 },  NYG: { off: -3.4, def: -1.0, pace: 61.4 },
+        NYJ: { off: -1.6, def: 0.8, pace: 61.0 },  PHI: { off: 3.9, def: 3.3, pace: 62.0 },
+        PIT: { off: 0.6, def: 3.2, pace: 61.2 },  SF:  { off: 3.4, def: 1.8, pace: 62.8 },
+        SEA: { off: 1.1, def: 0.7, pace: 62.6 },  TB:  { off: 2.6, def: -0.4, pace: 63.4 },
+        TEN: { off: -2.2, def: -1.4, pace: 61.6 }, WAS: { off: 3.2, def: -0.3, pace: 63.5 }
+      };
+
       const SEED_GAMES = [
         { id:"nfl_kc_buf", away_team:"Buffalo Bills", away_abbr:"BUF", home_team:"Kansas City Chiefs", home_abbr:"KC", weather_is_dome:false, weather_wind_mph:10, weather_temp_f:38, home_off_rating:3.8, home_def_rating:2.6, away_off_rating:4.9, away_def_rating:1.6, home_pace:62.2, away_pace:63.6, home_injury_adj:0, away_injury_adj:-0.5, rest_adj_home:0.5, dk_spread_home:-2.5, dk_spread_home_odds:-110, dk_spread_away_odds:-110, dk_ml_home:-142, dk_ml_away:120, dk_total:48.5, dk_total_over_odds:-110, dk_total_under_odds:-110 },
         { id:"nfl_det_sf", away_team:"Detroit Lions", away_abbr:"DET", home_team:"San Francisco 49ers", home_abbr:"SF", weather_is_dome:false, weather_wind_mph:7, weather_temp_f:57, home_off_rating:3.4, home_def_rating:1.8, away_off_rating:5.8, away_def_rating:1.3, home_pace:62.8, away_pace:64.8, home_injury_adj:-1.2, away_injury_adj:0, rest_adj_home:0, dk_spread_home:1.5, dk_spread_home_odds:-108, dk_spread_away_odds:-112, dk_ml_home:105, dk_ml_away:-125, dk_total:50.5, dk_total_over_odds:-110, dk_total_under_odds:-110 },
@@ -502,11 +521,19 @@
       }
 
       function projectGame(g) {
+        const hr = TEAM_RATINGS[g.home_abbr] || { off: 0, def: 0, pace: 63 };
+        const ar = TEAM_RATINGS[g.away_abbr] || { off: 0, def: 0, pace: 63 };
+        const hOff = g.home_off_rating || hr.off;
+        const hDef = g.home_def_rating || hr.def;
+        const aOff = g.away_off_rating || ar.off;
+        const aDef = g.away_def_rating || ar.def;
+        const hPace = (g.home_pace && g.home_pace !== 63) ? g.home_pace : hr.pace;
+        const aPace = (g.away_pace && g.away_pace !== 63) ? g.away_pace : ar.pace;
         const wind = g.weather_is_dome ? 0 : (Number(g.weather_wind_mph) || 0);
         const windPen = wind >= 12 ? Math.min(7.5, (wind - 11) * 0.42) : 0;
-        const pace = Math.max(0.88, Math.min(1.12, (((g.home_pace || 63) + (g.away_pace || 63)) / 2) / LEAGUE_AVG_PLAYS));
-        const rh = (LEAGUE_AVG_PPG + (g.home_off_rating || 0) - (g.away_def_rating || 0)) * pace + HFA_PTS * 0.5 + (g.home_injury_adj || 0) + (g.rest_adj_home || 0) * 0.5 - windPen * 0.5;
-        const ra = (LEAGUE_AVG_PPG + (g.away_off_rating || 0) - (g.home_def_rating || 0)) * pace - HFA_PTS * 0.5 + (g.away_injury_adj || 0) - (g.rest_adj_home || 0) * 0.5 - windPen * 0.5;
+        const pace = Math.max(0.88, Math.min(1.12, ((hPace + aPace) / 2) / LEAGUE_AVG_PLAYS));
+        const rh = (LEAGUE_AVG_PPG + hOff - aDef) * pace + HFA_PTS * 0.5 + (g.home_injury_adj || 0) + (g.rest_adj_home || 0) * 0.5 - windPen * 0.5;
+        const ra = (LEAGUE_AVG_PPG + aOff - hDef) * pace - HFA_PTS * 0.5 + (g.away_injury_adj || 0) - (g.rest_adj_home || 0) * 0.5 - windPen * 0.5;
         const margin = rh - ra;
         const total = Math.max(28, rh + ra);
         return { homeScore: (total + margin) / 2, awayScore: (total - margin) / 2, margin, total };
@@ -708,11 +735,22 @@
             if (!dk) continue;
             const ha = TEAM_ABBR[ev.home_team] || ev.home_team.slice(0, 3).toUpperCase();
             const aa = TEAM_ABBR[ev.away_team] || ev.away_team.slice(0, 3).toUpperCase();
-            const base = state.games.find(x => x.home_abbr === ha && x.away_abbr === aa) || {
+            const hr = TEAM_RATINGS[ha] || { off: 0, def: 0, pace: 63 };
+            const ar = TEAM_RATINGS[aa] || { off: 0, def: 0, pace: 63 };
+            const existing = state.games.find(x => x.home_abbr === ha && x.away_abbr === aa);
+            const base = existing ? {
+              ...existing,
+              home_off_rating: existing.home_off_rating || hr.off,
+              home_def_rating: existing.home_def_rating || hr.def,
+              away_off_rating: existing.away_off_rating || ar.off,
+              away_def_rating: existing.away_def_rating || ar.def,
+              home_pace: existing.home_pace && existing.home_pace !== 63 ? existing.home_pace : hr.pace,
+              away_pace: existing.away_pace && existing.away_pace !== 63 ? existing.away_pace : ar.pace
+            } : {
               id: ev.id, away_team: ev.away_team, away_abbr: aa, home_team: ev.home_team, home_abbr: ha,
               weather_is_dome: false, weather_wind_mph: 6, weather_temp_f: 50,
-              home_off_rating: 0, home_def_rating: 0, away_off_rating: 0, away_def_rating: 0,
-              home_pace: 63, away_pace: 63, home_injury_adj: 0, away_injury_adj: 0, rest_adj_home: 0
+              home_off_rating: hr.off, home_def_rating: hr.def, away_off_rating: ar.off, away_def_rating: ar.def,
+              home_pace: hr.pace, away_pace: ar.pace, home_injury_adj: 0, away_injury_adj: 0, rest_adj_home: 0
             };
             const g = { ...base };
             for (const m of dk.markets || []) {
