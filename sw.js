@@ -1,4 +1,4 @@
-const CACHE = "edgebook-simple-v9";
+const CACHE = "edgebook-simple-v10";
 self.addEventListener("install", (e) => {
   self.skipWaiting();
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(["./", "./index.html", "./props.html", "./manifest.json"])).catch(() => {}));
