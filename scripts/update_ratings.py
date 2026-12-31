@@ -47,7 +47,7 @@ for t in sorted(off_epa.keys()):
 
 out = {
     "updated": datetime.date.today().isoformat(),
-    "league_avg_ppg": 22.8,
+    "league_avg_ppg": 21.0,
     "league_avg_plays": 63.0,
     "teams": teams,
 }
